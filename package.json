@@ -13,6 +13,8 @@
     "format:check": "biome format .",
     "ci": "turbo run typecheck build && biome ci",
     "clean": "turbo run clean && rm -rf .turbo node_modules",
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose down",
     "prepare": "lefthook install"
   },
   "devDependencies": {
@@ -22,7 +24,8 @@
     "lefthook": "2.1.6",
     "prettier": "3.9.6",
     "turbo": "^2.11.17",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "zod": "^4.6.7"
   },
   "packageManager": "pnpm@10.24.0",
   "engines": {

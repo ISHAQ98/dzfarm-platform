@@ -1,0 +1,20 @@
+# Local MongoDB for apps/api. 'pnpm db:up' / " pnpm db:down"
+services:
+  mongo:
+    image: mongo:8
+    container_name: dzfarm-mongo
+    restart: unless-stopped
+    ports: 
+    - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: dzfarm
+    volumes: 
+    - dzfarm-mongo-data:/data/db
+    healthcheck: 
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dzfarm-mongo-data:

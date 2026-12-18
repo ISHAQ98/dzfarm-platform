@@ -2,10 +2,19 @@ packages:
   - "apps/*"
   - "packages/*"
 minimumReleaseAgeExclude:
-  - '@turbo/darwin-64@2.11.17'
-  - '@turbo/darwin-arm64@2.11.17'
-  - '@turbo/linux-64@2.11.17'
-  - '@turbo/linux-arm64@2.11.17'
-  - '@turbo/windows-64@2.11.17'
-  - '@turbo/windows-arm64@2.11.17'
+  - "@turbo/darwin-64@2.11.17"
+  - "@turbo/darwin-arm64@2.11.17"
+  - "@turbo/linux-64@2.11.17"
+  - "@turbo/linux-arm64@2.11.17"
+  - "@turbo/windows-64@2.11.17"
+  - "@turbo/windows-arm64@2.11.17"
   - turbo@2.11.17
+
+#pnpm 10 dependencies allowed to run install scripts
+onlyBuildDependencies:
+  - "@biomejs/biome"
+  - "lefthook"
+#pnpm 11+: same allowlist , new key
+allowBuilds:
+  "@biomejs/biome": true
+lefthook: true

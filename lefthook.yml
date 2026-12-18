@@ -1,0 +1,32 @@
+
+colors: true
+no_tty: false
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css}"
+      run: "pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}"
+      stage_fixed: true
+
+    - name: forbid-secrets
+      run: |
+        if git diff --cached --name-only | grep -E '(^|/)\.env(\.|$)' | grep -v '\.env\.example$' >/dev/null; then
+          echo "Refusing to commit .env files (only .env.example is allowed)."
+          exit 1
+        fi
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: pnpm exec turbo run typecheck
+
+    - name: lint
+      run: pnpm exec biome ci .

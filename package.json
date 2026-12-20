@@ -1,9 +1,12 @@
 {
   "name": "DzFarm",
   "private": true,
+  "description": "DzFarm monorepo - storefront, admin dashboard, seller centre and REST API",
   "scripts": {
-    "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@dzfarm/api",
+    "build": "turbo run build",
+    "build:api": "turbo run build --filter=@dzfarm/api",
     "typecheck": "turbo run typecheck",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
@@ -24,7 +27,7 @@
     "lefthook": "2.1.6",
     "prettier": "3.9.6",
     "turbo": "^2.11.17",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "zod": "^4.6.7"
   },
   "packageManager": "pnpm@10.24.0",

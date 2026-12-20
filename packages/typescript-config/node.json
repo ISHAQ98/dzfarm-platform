@@ -4,6 +4,6 @@
   "compilerOptions": {
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["node"]
+    "lib": ["ES2023"]
   }
 }

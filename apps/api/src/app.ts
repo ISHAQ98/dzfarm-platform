@@ -3,6 +3,7 @@ import express, { type Express } from "express";
 import { pinoHttp } from "pino-http";
 import { env, isProduction, isTest } from "./config/env.js";
 import { logger } from "./config/logger.js";
+import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { healthRouter } from "./modules/health/health.routes.js";
 
 export function createApp(): Express {
@@ -42,6 +43,9 @@ export function createApp(): Express {
       },
     });
   });
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
   if (!isProduction) logger.debug("App created in %s mode", env.NODE_ENV);
 

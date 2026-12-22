@@ -197,7 +197,7 @@ const envSchema = z
     if (value.CORS_ORIGINS.some((origin) => origin === "*" || origin.includes("*"))) {
       ctx.addIssue({
         code: "custom",
-        path: ["CORE_ORIGINS"],
+        path: ["CORS_ORIGINS"],
         message: "Wildcard origins are not allowed in production - list each origin",
       });
     }

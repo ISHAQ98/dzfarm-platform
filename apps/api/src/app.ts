@@ -7,6 +7,7 @@ import { pinoHttp } from "pino-http";
 import { env, isProduction, isTest } from "./config/env.js";
 import { logger } from "./config/logger.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
+import { globalLimiter } from "./middleware/rate-limit.js";
 import {
   noStoreForCredentials,
   parseQueryString,
@@ -77,7 +78,7 @@ export function createApp(): Express {
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       // X-Internal-Key is deliberately absent: browsers can never send it.
       allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id"],
-      exposedHeaders: ["X-Request-Id"],
+      exposedHeaders: ["X-Request-Id", "RateLimit", "RateLimit-Policy", "Retry-After"],
       maxAge: 600,
     }),
   );
@@ -85,6 +86,7 @@ export function createApp(): Express {
   app.use(rejectForeignOrigins);
   app.use(compression());
   app.use("/api", requestTimeout(env.REQUEST_TIMEOUT_MS));
+  app.use("/api", globalLimiter);
 
   // JSON only (415 otherwise).
   app.use("/api", requireJsonBody());

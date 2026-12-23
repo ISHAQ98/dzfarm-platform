@@ -1,4 +1,4 @@
-// export * from "./auth.js";
+export * from "./auth.js";
 // export * from "./catalog.js";
 // export * from "./checkout.js";
 // export * from "./commerce.js";
